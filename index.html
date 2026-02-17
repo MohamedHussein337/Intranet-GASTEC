@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GASTEC App</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+    background: linear-gradient(135deg, #e0f0ff, #cce0ff);
+}
+
+/* SPLASH SCREEN */
+#splash {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #0a1f44;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.letter {
+    font-size: 70px;
+    font-weight: bold;
+    color: #ffffff;
+    opacity: 0;
+    transform: rotate(-30deg) translateX(-200px);
+    animation: move 1s forwards;
+}
+
+@keyframes move {
+    to {
+        opacity: 1;
+        transform: rotate(0deg) translateX(0);
+    }
+}
+
+/* MAIN PAGE */
+#main {
+    display: none;
+    height: 100vh;
+    text-align: center;
+    padding-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Background animated circles */
+#main::before, #main::after {
+    content: '';
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    background: rgba(0,115,230,0.1);
+    top: -100px;
+    left: -100px;
+    animation: float 8s ease-in-out infinite alternate;
+    z-index: -1;
+}
+
+#main::after {
+    width: 400px;
+    height: 400px;
+    top: 200px;
+    left: 250px;
+    background: rgba(0,115,230,0.08);
+    animation-duration: 10s;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(30px) translateX(30px); }
+}
+
+/* Logo container */
+.logo-container {
+    animation: fadeZoom 1.5s ease-in forwards;
+    opacity: 0;
+    text-align: center;
+}
+
+@keyframes fadeZoom {
+    0% { opacity: 0; transform: scale(0.5); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+.logo-container img {
+    width: 250px;
+    border-radius: 20px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px rgba(0,115,230,0.5));
+}
+
+h1 {
+    font-size: 48px;
+    color: #0073e6;
+    margin-top: 0;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0,115,230,0.4);
+}
+
+/* GO Button */
+.enter-button {
+    background: linear-gradient(135deg, #0073e6, #005bb5);
+    color: white;
+    border: none;
+    padding: 18px 60px;
+    font-size: 22px;
+    border-radius: 15px;
+    cursor: pointer;
+    margin-top: 40px;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.enter-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.35);
+}
+
+.enter-button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 7px 20px rgba(0,0,0,0.25);
+}
+
+/* Responsive */
+@media (max-width: 480px){
+    .logo-container img { width: 180px; }
+    h1 { font-size: 36px; }
+    .enter-button { padding: 15px 40px; font-size: 18px; }
+}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+    <span class="letter" style="animation-delay: 0.2s;">G</span>
+    <span class="letter" style="animation-delay: 0.4s;">A</span>
+    <span class="letter" style="animation-delay: 0.6s;">S</span>
+    <span class="letter" style="animation-delay: 0.8s;">T</span>
+    <span class="letter" style="animation-delay: 1s;">E</span>
+    <span class="letter" style="animation-delay: 1.2s;">C</span>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main">
+    <div class="logo-container">
+        <img src="gastec-local.png" alt="GASTEC Logo">
+        <h1>GASTEC</h1>
+    </div>
+    <button class="enter-button" onclick="openSite()">GO</button>
+</div>
+
+<script>
+// SHOW MAIN AFTER SPLASH
+setTimeout(() => {
+    document.getElementById("splash").style.display = "none";
+    document.getElementById("main").style.display = "block";
+}, 2500);
+
+// OPEN SITE
+function openSite() {
+    window.location.href = "https://intranet.gastec-egypt.com/";
+}
+</script>
+
+</body>
+</html>
